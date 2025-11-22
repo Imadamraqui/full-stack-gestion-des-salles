@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Service backend
+  backend:
+    build:
+      context: ./backend
+    container_name: backend1
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/miniprojet-db?serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  # Service frontend
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend1
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - VUE_APP_API=http://backend:8081
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    command: npm run serve
+
+  # Service base de données (MySQL)
+  db:
+    image: mysql:9.1.0
+    container_name: db-1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: miniprojet-db
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./miniproject-db.sql:/docker-entrypoint-initdb.d/miniproject-db.sql
+    networks:
+      - app-network
+
+# Réseaux pour permettre aux services de communiquer entre eux
+networks:
+  app-network:
+    driver: bridge

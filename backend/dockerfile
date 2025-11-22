@@ -1,0 +1,15 @@
+# Utiliser l'image OpenJDK 17 comme base (compatible avec ta configuration Maven)
+FROM openjdk:17
+
+# Définir le répertoire de travail dans le conteneur
+WORKDIR /app
+
+# Copier le JAR généré dans le conteneur
+# Assure-toi que la commande Maven a bien généré le fichier dans le dossier "target"
+COPY target/*.jar app.jar
+
+# Exposer le port 8081 (celui sur lequel ton application écoute)
+EXPOSE 8081
+
+# Définir la commande de démarrage du conteneur : exécuter le jar
+CMD ["java", "-jar", "app.jar"]

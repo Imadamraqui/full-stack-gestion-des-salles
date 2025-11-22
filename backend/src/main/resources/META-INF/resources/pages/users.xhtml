@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>📌 Liste des Utilisateurs</title>
+    <h:outputStylesheet name="styles.css"/> <!-- Optionnel : Ajouter un CSS -->
+</h:head>
+
+<h:body>
+    <h2>📌 Liste des Utilisateurs</h2>
+
+    <!-- Charger les utilisateurs avant l'affichage -->
+    <f:metadata>
+        <f:event type="preRenderView" listener="#{userManagedBean.loadUsers}" />
+    </f:metadata>
+
+    <!-- Message en cas d'erreur -->
+    <h:panelGroup rendered="#{empty userManagedBean.utilisateurs}">
+        <h:outputText value="❌ Aucune donnée trouvée !" style="color:red;font-weight:bold;" />
+    </h:panelGroup>
+
+    <!-- Tableau des utilisateurs -->
+    <h:dataTable value="#{userManagedBean.utilisateurs}" var="user" border="1"
+                 styleClass="table-style"
+                 rendered="#{not empty userManagedBean.utilisateurs}">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            <h:outputText value="#{user.id}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Nom</f:facet>
+            <h:outputText value="#{user.nom}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Prénom</f:facet>
+            <h:outputText value="#{user.prenom}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Email</f:facet>
+            <h:outputText value="#{user.email}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Rôle</f:facet>
+            <h:outputText value="#{user.respo}" />
+        </h:column>
+    </h:dataTable>
+
+</h:body>
+</html>
